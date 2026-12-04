@@ -1,8 +1,8 @@
 
 | ID   | Historia de Usuario   | Criterio de aceptación   |
 | :---------- | :---------- | :---------- |
-| HU-4.1             |  Como usuario, quiero que al entrar en la pantalla principal mi sesión siga iniciada automáticamente si ya accedí previamente.           | Pantalla de inicio implementada con persistencia de sesión activa manteniendo el estado autenticado del usuario al entrar            |
-| HU-4.2             |             |             |
+| HU-4.1             | HU-4.1 Como usuario, quiero que al entrar en la pantalla principal pueda descargar un informe en PDF con mi actividad reciente, cuantas veces he entrado a la app, lugares a los que he viajado, si tengo o no algún viaje pendiente           | Pantalla principal implementada con opción directa para generar y descargar un informe de actividad en formato PDF que recopila los datos del usuario (actividad reciente, contador de accesos a la aplicación, historial de lugares visitados y estado de viajes pendientes)|
+| HU-4.2             | Como usuario, quiero que al entrar en la app mi sesión siga iniciada automáticamente si ya accedí previamente. | Pantalla de login implementada con persistencia de sesión activa manteniendo el estado autenticado del usuario al entrar            |
 | HU-4.3             |             |             |
 | HU-4.4             |             |             |
 | HU-4.5             |             |             |
