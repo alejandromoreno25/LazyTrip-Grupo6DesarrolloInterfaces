@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="itinerario" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="37b8b828-fa89-4d09-a138-4d8b09ce50fa">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="itinerario CSV"/>
+	<parameter name="DESTINO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Lisboa"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dia" class="java.lang.Integer"/>
+	<field name="fecha" class="java.lang.String"/>
+	<field name="hora" class="java.lang.String"/>
+	<field name="actividad" class="java.lang.String"/>
+	<field name="lugar" class="java.lang.String"/>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="coste" class="java.lang.Double"/>
+	<sortField name="dia"/>
+	<sortField name="hora"/>
+	<variable name="GASTO_DIA" class="java.lang.Double" resetType="Group" resetGroup="dia" calculation="Sum">
+		<variableExpression><![CDATA[$F{coste}]]></variableExpression>
+	</variable>
+	<group name="dia">
+		<groupExpression><![CDATA[$F{dia}]]></groupExpression>
+		<groupHeader>
+			<band height="48">
+				<textField>
+					<reportElement mode="Opaque" x="0" y="4" width="555" height="22" backcolor="#E6F4F5" uuid="acd80748-5b6d-4e3b-9378-27218a69715a"/>
+					<box leftPadding="8"/>
+					<textElement verticalAlignment="Middle">
+						<font size="13" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Día " + $F{dia} + " · " + $F{fecha}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="28" width="55" height="20" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="a04c5b23-c7ae-4f88-8123-8b17cea1cac3"/>
+					<box leftPadding="5"/>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Hora]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="55" y="28" width="175" height="20" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="b213dd09-2d43-44ce-90d1-28cc748c6545"/>
+					<box leftPadding="5"/>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Actividad]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="230" y="28" width="140" height="20" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="ed7d72c8-ee7c-4998-a94e-15c59135872a"/>
+					<box leftPadding="5"/>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Lugar]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="370" y="28" width="110" height="20" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="28fa3ea7-2466-4648-8c92-81ec2576d27f"/>
+					<box leftPadding="5"/>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Categoría]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="480" y="28" width="75" height="20" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="5033c6e1-bd80-4b2d-b8c5-f7caa53d7061"/>
+					<box rightPadding="5"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Coste]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="26">
+				<textField>
+					<reportElement x="0" y="4" width="555" height="20" forecolor="#2B5F7E" uuid="813e27fb-cdcf-49eb-994e-40d436a207a9"/>
+					<box rightPadding="5"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Gasto del día: " + new java.text.DecimalFormat("#,##0.00").format($V{GASTO_DIA}) + " €"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" forecolor="#2E2BB5" uuid="93b85e66-d257-49a0-894f-84e0291c7f88"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Itinerario de viaje: " + $P{DESTINO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="55" height="20" uuid="cd47cceb-08ef-4bd5-a6da-23f26316811b"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{hora}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="55" y="0" width="175" height="20" uuid="b3cf7611-c546-4ec4-aa36-1b0c0a9b81a4"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{actividad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="0" width="140" height="20" uuid="b8b99927-f59d-4c88-b823-8fd7769b64e7"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{lugar}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="0" width="110" height="20" uuid="06c84f01-6ca9-42d1-970d-2b8670de4eb1"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 €">
+				<reportElement x="480" y="0" width="75" height="20" uuid="814c8320-4095-4cf0-a6c9-a3da7aca81f2"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{coste}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="4" width="100" height="18" forecolor="#2B5F7E" uuid="f5111429-1d7f-4ec8-b4e5-b3b8dc572f3b"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
