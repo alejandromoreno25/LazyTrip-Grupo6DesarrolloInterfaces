@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="destino" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="006db7e2-77e7-4044-be49-701eafdca9b5">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="destino CSV"/>
+	<parameter name="DESTINO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Lisboa"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_LLEGADA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["12/06/2026"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["16/06/2026"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TEMPORADA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Temporada alta"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="RECOMENDACIONES" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Reserva el alojamiento con antelación y lleva calzado cómodo."]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="concepto" class="java.lang.String"/>
+	<field name="precio_medio" class="java.lang.Double"/>
+	<variable name="NUM_CONCEPTOS" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{concepto}]]></variableExpression>
+	</variable>
+	<variable name="PRECIO_MEDIO" class="java.lang.Double" calculation="Average">
+		<variableExpression><![CDATA[$F{precio_medio}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="80" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" forecolor="#2E2BB5" uuid="bfc9f4fd-7063-477b-94a1-7fd77bc294b4"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Información del destino: " + $P{DESTINO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="555" height="18" forecolor="#2B5F7E" uuid="745fc679-4ebc-4bb9-a091-abe03a3fdc1b"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Fechas: del " + $P{FECHA_LLEGADA} + " al " + $P{FECHA_SALIDA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="52" width="555" height="18" forecolor="#2B5F7E" uuid="46faf144-c19f-4df0-8eb1-d5747c02a1cc"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Temporada: " + $P{TEMPORADA}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="150" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="e9b0d6b8-865d-43d7-9abd-e7782e35b4e4"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Categoría]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="150" y="0" width="285" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="14017032-108e-4a5a-928d-5225f3295dcd"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Concepto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="435" y="0" width="120" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="eac7e49c-7792-4a8e-ba87-29cfa5956eeb"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Precio medio]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="150" height="20" uuid="c4125778-0b01-4494-a528-77a1e773a320"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="0" width="285" height="20" uuid="47a5773d-3b2e-4c88-a4dc-6ee8e6cacee6"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 €">
+				<reportElement x="435" y="0" width="120" height="20" uuid="f7fe5dc3-c4ea-4d80-b438-5adc2b829589"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{precio_medio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="4" width="100" height="18" forecolor="#2B5F7E" uuid="e61b6601-e4da-4b8c-a14b-cadd89061c68"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="110" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="10" width="555" height="24" backcolor="#E6F4F5" uuid="2dbf0ab4-63b3-4407-b163-a5ba2c4f4d1e"/>
+				<box leftPadding="8"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Conceptos: " + $V{NUM_CONCEPTOS} + "   ·   Precio medio: " + new java.text.DecimalFormat("#,##0.00").format($V{PRECIO_MEDIO}) + " €"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="44" width="555" height="20" forecolor="#2E2BB5" uuid="50d50a89-27f4-4331-9b0f-4a9b69890efb"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Recomendaciones]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="66" width="555" height="40" uuid="d64c7c47-2727-4473-b843-59a80ad5796d"/>
+				<textFieldExpression><![CDATA[$P{RECOMENDACIONES}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
