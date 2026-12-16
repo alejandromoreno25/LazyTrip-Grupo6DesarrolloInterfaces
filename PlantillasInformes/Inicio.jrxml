@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="informe_actividad" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="25" uuid="c170f2cc-1fed-46ac-8621-254a52ecf637">
+	<style name="Base" isDefault="true" forecolor="#1B3A4F" vTextAlign="Middle" fontName="DejaVu Sans" fontSize="9"/>
+	<style name="TxtMarca" style="Base" fontSize="18" isBold="true"/>
+	<style name="TxtFecha" style="Base" forecolor="#6B7F8C" hTextAlign="Right" fontSize="8"/>
+	<style name="TxtEyebrow" style="Base" forecolor="#1FBFAE" fontSize="8" isBold="true"/>
+	<style name="TxtTitulo" style="Base" fontSize="24" isBold="true"/>
+	<style name="TxtSub" style="Base" forecolor="#6B7F8C" fontSize="9"/>
+	<style name="TxtH2" style="Base" fontSize="14" isBold="true"/>
+	<style name="TxtKpiNumBlanco" style="Base" forecolor="#FFFFFF" fontSize="24" isBold="true"/>
+	<style name="TxtKpiLblBlanco" style="Base" forecolor="#7FE3D8" fontSize="8" isBold="true"/>
+	<style name="TxtKpiNum" style="Base" fontSize="24" isBold="true"/>
+	<style name="TxtKpiLbl" style="Base" forecolor="#6B7F8C" fontSize="8" isBold="true"/>
+	<style name="TxtBanner" style="Base" fontSize="10" isBold="true"/>
+	<style name="TxtPie" style="Base" forecolor="#6B7F8C" fontSize="8"/>
+	<style name="CabeceraTabla" mode="Opaque" backcolor="#EEF2F4">
+		<box>
+			<bottomPen lineWidth="1.5" lineColor="#1FBFAE"/>
+		</box>
+	</style>
+	<style name="CeldaDato">
+		<box>
+			<bottomPen lineWidth="0.5" lineColor="#D5DEE3"/>
+		</box>
+	</style>
+	<style name="TxtCabecera" style="Base" fontSize="8" isBold="true">
+		<box leftPadding="6" rightPadding="6"/>
+	</style>
+	<style name="TxtDato" style="Base" fontSize="9">
+		<box topPadding="2" leftPadding="6" bottomPadding="2" rightPadding="6"/>
+	</style>
+	<subDataset name="Actividad" uuid="c0ef24d0-6377-4cd0-b9bf-0eeea6593ceb">
+		<field name="fecha" class="java.lang.String"/>
+		<field name="tipo" class="java.lang.String"/>
+		<field name="descripcion" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="Lugares" uuid="61ee44f0-be3f-4f1d-bfae-19393cb42c2c">
+		<field name="destino" class="java.lang.String"/>
+		<field name="pais" class="java.lang.String"/>
+		<field name="fecha" class="java.lang.String"/>
+		<field name="dias" class="java.lang.Integer"/>
+	</subDataset>
+	<subDataset name="Pendientes" uuid="4b2feb88-59ef-496a-a4c9-185ed5135bfd">
+		<field name="destino" class="java.lang.String"/>
+		<field name="salida" class="java.lang.String"/>
+		<field name="regreso" class="java.lang.String"/>
+		<field name="estado" class="java.lang.String"/>
+		<field name="presupuesto" class="java.lang.Double"/>
+	</subDataset>
+	<parameter name="NOMBRE_USUARIO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["María García"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="EMAIL_USUARIO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["maria@ejemplo.com"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_INICIO" class="java.util.Date">
+		<defaultValueExpression><![CDATA[new java.util.Date(System.currentTimeMillis() - 30L*24*3600*1000)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_FIN" class="java.util.Date">
+		<defaultValueExpression><![CDATA[new java.util.Date()]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ULTIMO_ACCESO" class="java.util.Date">
+		<defaultValueExpression><![CDATA[new java.util.Date()]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TOTAL_ACCESOS" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[47]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TOTAL_LUGARES" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[4]]></defaultValueExpression>
+	</parameter>
+	<parameter name="VIAJES_PENDIENTES" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[2]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ACTIVIDAD_DS" class="net.sf.jasperreports.engine.JRDataSource">
+		<defaultValueExpression><![CDATA[new net.sf.jasperreports.engine.data.JsonDataSource(new java.io.ByteArrayInputStream("{\"actividad\":[{\"fecha\":\"15/12/2026 08:15\",\"tipo\":\"Acceso\",\"descripcion\":\"Inicio de sesión automático\"},{\"fecha\":\"14/12/2026 20:40\",\"tipo\":\"Viaje\",\"descripcion\":\"Itinerario de Praga actualizado\"},{\"fecha\":\"12/12/2026 18:05\",\"tipo\":\"Fotos\",\"descripcion\":\"12 fotografías añadidas al viaje a Roma\"},{\"fecha\":\"10/12/2026 09:02\",\"tipo\":\"Acceso\",\"descripcion\":\"Inicio de sesión manual\"},{\"fecha\":\"08/12/2026 11:30\",\"tipo\":\"Viaje\",\"descripcion\":\"Nuevo viaje creado: Copenhague\"}]}".getBytes("UTF-8")), "actividad")]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LUGARES_DS" class="net.sf.jasperreports.engine.JRDataSource">
+		<defaultValueExpression><![CDATA[new net.sf.jasperreports.engine.data.JsonDataSource(new java.io.ByteArrayInputStream("{\"lugares\":[{\"destino\":\"Roma\",\"pais\":\"Italia\",\"fecha\":\"10/2025\",\"dias\":6},{\"destino\":\"París\",\"pais\":\"Francia\",\"fecha\":\"06/2025\",\"dias\":4},{\"destino\":\"Sevilla\",\"pais\":\"España\",\"fecha\":\"03/2025\",\"dias\":3},{\"destino\":\"Lisboa\",\"pais\":\"Portugal\",\"fecha\":\"11/2024\",\"dias\":5}]}".getBytes("UTF-8")), "lugares")]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PENDIENTES_DS" class="net.sf.jasperreports.engine.JRDataSource">
+		<defaultValueExpression><![CDATA[new net.sf.jasperreports.engine.data.JsonDataSource(new java.io.ByteArrayInputStream("{\"pendientes\":[{\"destino\":\"Praga\",\"salida\":\"20/03/2027\",\"regreso\":\"25/03/2027\",\"estado\":\"Confirmado\",\"presupuesto\":850.00},{\"destino\":\"Copenhague\",\"salida\":\"10/05/2027\",\"regreso\":\"14/05/2027\",\"estado\":\"Por planificar\",\"presupuesto\":600.00}]}".getBytes("UTF-8")), "pendientes")]]></defaultValueExpression>
+	</parameter>
+	<title>
+		<band height="270">
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="6" width="14" height="22" uuid="ac32fbf3-52f7-41a9-ac19-f61f7dc57fa1"/>
+				<graphicElement>
+					<pen lineWidth="2.5" lineColor="#1FBFAE"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtMarca" x="24" y="4" width="200" height="26" uuid="b040c3e1-9c4a-46f7-8c13-627db5248530"/>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA["<font color='#1B3A4F'>Lazy</font><font color='#1FBFAE'>Trip</font>"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtFecha" x="305" y="8" width="250" height="18" uuid="89cec40e-3483-4d32-8687-b8f21077dda7"/>
+				<textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="38" width="555" height="1" uuid="8d95647d-9d24-4ce3-95cf-13e54d2d882d"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineColor="#1FBFAE"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="TxtEyebrow" x="0" y="56" width="555" height="14" uuid="75aa5be6-2612-44eb-ad41-8f8c20067bc0"/>
+				<text><![CDATA[TU ACTIVIDAD EN LAZYTRIP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtTitulo" x="0" y="70" width="555" height="36" uuid="a808bed6-a208-4d3e-869f-0b52ae811297"/>
+				<text><![CDATA[Informe de actividad]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="TxtSub" x="0" y="108" width="555" height="16" uuid="8094c620-f682-4e63-bc34-c31ccc1108ac"/>
+				<textFieldExpression><![CDATA["Usuario: " + $P{NOMBRE_USUARIO} + "  ·  " + $P{EMAIL_USUARIO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtSub" x="0" y="124" width="555" height="16" uuid="c049219c-d055-45a4-a616-31174c5b975f"/>
+				<textFieldExpression><![CDATA["Periodo: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{FECHA_INICIO}) + " – " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{FECHA_FIN}) + "  ·  Último acceso: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format($P{ULTIMO_ACCESO})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="152" width="175" height="70" forecolor="#245670" backcolor="#245670" uuid="7c65711f-9053-448b-a8f8-c7f098e677d5"/>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNumBlanco" x="14" y="160" width="147" height="34" uuid="342add52-3b2d-415a-b6aa-585f749a1dfd"/>
+				<textFieldExpression><![CDATA[$P{TOTAL_ACCESOS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLblBlanco" x="14" y="196" width="147" height="16" uuid="3fca2047-a87f-4510-be27-debf97edc050"/>
+				<text><![CDATA[ACCESOS A LA APP]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="190" y="152" width="175" height="70" forecolor="#DDF1EF" backcolor="#DDF1EF" uuid="debf374e-cfc1-4638-b740-de788714806c"/>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNum" x="204" y="160" width="147" height="34" uuid="a11a0775-ab9d-45c7-938b-9267071e604d"/>
+				<textFieldExpression><![CDATA[$P{TOTAL_LUGARES}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="380" y="152" width="175" height="70" forecolor="#1B3A4F" backcolor="#FFFFFF" uuid="615c2408-4793-4c1a-837e-abf4cb5b6e3f"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineColor="#1B3A4F"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNum" x="394" y="160" width="147" height="34" uuid="9364a0e1-344b-4e49-8e2d-f7426d66bf75"/>
+				<textFieldExpression><![CDATA[$P{VIAJES_PENDIENTES}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLbl" x="394" y="196" width="147" height="16" uuid="3a7ce9c9-1dc7-45d6-af31-2b0aa2e05757"/>
+				<text><![CDATA[VIAJES PENDIENTES]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="236" width="555" height="28" forecolor="#EEF2F4" backcolor="#EEF2F4" uuid="db617025-5827-4264-a739-4bd8533a457c"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="236" width="4" height="28" forecolor="#1FBFAE" backcolor="#1FBFAE" uuid="256ae530-1202-49d5-acaa-46993f79b3cd"/>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtBanner" x="14" y="236" width="535" height="28" uuid="124784a4-b7d0-453f-b3e9-81c090bdc843"/>
+				<textFieldExpression><![CDATA[$P{VIAJES_PENDIENTES}.intValue() > 0
+	? "Tienes " + $P{VIAJES_PENDIENTES} + ($P{VIAJES_PENDIENTES}.intValue() == 1 ? " viaje pendiente" : " viajes pendientes") + ". Consulta el detalle al final del informe."
+	: "No tienes ningún viaje pendiente."]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageFooter>
+		<band height="24">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="87dc1127-953e-45bd-8ea4-aaaeaf04de92"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement style="TxtPie" x="0" y="4" width="400" height="16" uuid="2a8db618-9339-4274-a09f-87202a97a0a0"/>
+				<textFieldExpression><![CDATA["LazyTrip  ·  Informe de actividad de " + $P{NOMBRE_USUARIO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtPie" x="435" y="4" width="100" height="16" uuid="1174f849-44f8-4073-8490-0939a6f05653"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="TxtPie" x="535" y="4" width="20" height="16" uuid="0f052415-a923-442a-ad22-4679fdee85c5"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="560">
+			<staticText>
+				<reportElement style="TxtEyebrow" x="0" y="8" width="555" height="14" uuid="a0c9fc54-6486-4073-9c04-646a747e9dd1"/>
+				<text><![CDATA[ACTIVIDAD RECIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtH2" x="0" y="22" width="555" height="24" uuid="7fa8d3a4-dc7d-463e-bb97-fad619d1f8fc"/>
+				<text><![CDATA[Últimos movimientos]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="0" y="52" width="555" height="134" uuid="dba956e2-84b4-4a83-b41a-381b6cb01540"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Actividad" uuid="89ef168a-5c6f-4db4-a95c-4f0c1ffd0798">
+						<dataSourceExpression><![CDATA[$P{ACTIVIDAD_DS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="130" uuid="4652f22c-e44d-45e0-954c-8f2b908790e9">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="130" height="24" uuid="66aa2c43-3adb-44ba-a4f2-d649695027e8"/>
+								<text><![CDATA[FECHA Y HORA]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="130" height="22" uuid="4ffd62ca-2ce3-4623-a2a6-347e8ba0509a"/>
+								<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="6369db4b-a63d-4032-9864-38ab74fb2446">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="90" height="24" uuid="b5f271ec-e9b0-46cf-801b-26719365b7c5"/>
+								<text><![CDATA[TIPO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="90" height="22" uuid="76ffa273-5b17-404d-8419-c6dad8381a0e"/>
+								<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="335" uuid="24e30b1b-5786-4c18-ad6b-7f11a9e384be">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="335" height="24" uuid="db41129a-958c-42f1-9bfa-597497cbf55c"/>
+								<text><![CDATA[DESCRIPCIÓN]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="335" height="22" uuid="45467369-75ff-40ce-a966-ae6d431d33f6"/>
+								<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<staticText>
+				<reportElement style="TxtEyebrow" positionType="Float" x="0" y="206" width="555" height="14" uuid="52ed1455-4efd-4c07-91c6-09e3098ed208"/>
+				<text><![CDATA[HISTORIAL DE VIAJES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtH2" positionType="Float" x="0" y="220" width="555" height="24" uuid="4441c74e-8293-49b6-8adc-8f4be4d6b6eb"/>
+				<text><![CDATA[Lugares visitados]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="250" width="555" height="112" uuid="8579fcd6-b179-4b84-b4c4-e8179089c856"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Lugares" uuid="de776b51-b044-409b-b142-5797c9f683b8">
+						<dataSourceExpression><![CDATA[$P{LUGARES_DS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="180" uuid="d1c271ac-4840-4409-b3e2-aa6de1aa95e3">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="180" height="24" uuid="f378a0e4-9f1e-4a6f-aa74-5239bd1b27ef"/>
+								<text><![CDATA[DESTINO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="180" height="22" uuid="404a49ad-c28c-4885-9941-1103e7668cd3"/>
+								<textFieldExpression><![CDATA[$F{destino}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="140" uuid="d13ae160-5000-49c7-8098-dd7a94bfde14">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="140" height="24" uuid="e66ae045-8a0e-4cbe-977e-01a60d9c9efa"/>
+								<text><![CDATA[PAÍS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="140" height="22" uuid="7b909a54-20b5-4dce-849d-7bf6c365dcce"/>
+								<textFieldExpression><![CDATA[$F{pais}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="115" uuid="857651bb-e71a-4d01-9da0-e337fc7524e5">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="115" height="24" uuid="6d9bfa66-180a-4753-82aa-70dd0a1219dc"/>
+								<text><![CDATA[FECHA DEL VIAJE]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="115" height="22" uuid="06e72d6d-2312-41b7-a248-84346e06e88e"/>
+								<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="120" uuid="67b1ff8a-a0fb-41e2-9c46-4cd1440d48dd">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="120" height="24" uuid="d73ccd73-fa55-4a61-9b9e-dec44faf789b"/>
+								<text><![CDATA[DURACIÓN]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="120" height="22" uuid="81df9390-0de1-42b4-8cc7-333d032e2e34"/>
+								<textFieldExpression><![CDATA[$F{dias} + " días"]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<staticText>
+				<reportElement style="TxtEyebrow" positionType="Float" x="0" y="382" width="555" height="14" uuid="31cabf17-d98e-4e50-9bfa-33bcbb2b43b8"/>
+				<text><![CDATA[ESTADO DE VIAJES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtH2" positionType="Float" x="0" y="396" width="555" height="24" uuid="d3199383-d307-48d6-9647-da5664bc2e90"/>
+				<text><![CDATA[Viajes pendientes]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="426" width="555" height="68" uuid="85f02892-199f-41cd-9308-90b8e5d70195"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Pendientes" uuid="a92befdd-42ed-425b-bd18-f8227edfcbcd">
+						<dataSourceExpression><![CDATA[$P{PENDIENTES_DS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="150" uuid="bd8ad392-0f12-4b55-984c-c9df49415550">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="150" height="24" uuid="2121a04d-c661-4960-8077-174f07b43ef2"/>
+								<text><![CDATA[DESTINO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="150" height="22" uuid="ead13911-78c0-4f82-803c-bc500829fe49"/>
+								<textFieldExpression><![CDATA[$F{destino}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100" uuid="c701901a-e506-4d0f-b065-a928ba270c6a">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="100" height="24" uuid="b0b9561a-2341-4e33-8378-b1a1575acdd3"/>
+								<text><![CDATA[SALIDA]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="100" height="22" uuid="f68f3d21-a107-4580-af9a-74abcf387b32"/>
+								<textFieldExpression><![CDATA[$F{salida}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100" uuid="1ce2fb9d-f8ab-4d27-a628-479a2a5cf8e9">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="100" height="24" uuid="5baca272-63f3-45c7-ae13-2bc93d0357f9"/>
+								<text><![CDATA[REGRESO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="100" height="22" uuid="2a8daa7a-aa04-414b-86fa-42a4083579ea"/>
+								<textFieldExpression><![CDATA[$F{regreso}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="105" uuid="b6dcd482-7d4d-485a-abb2-14f2ad5a8a33">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="105" height="24" uuid="15dcd067-f3d8-46e9-8c5a-dbce595bc036"/>
+								<text><![CDATA[ESTADO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="105" height="22" uuid="f5a0ba75-fbf8-4542-99f1-ab43f8f956e2"/>
+								<textElement markup="html"/>
+								<textFieldExpression><![CDATA["<b><font color='" + ($F{estado}.equals("Confirmado") ? "#2E9E5B" : "#D98A00") + "'>" + $F{estado} + "</font></b>"]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100" uuid="192c6d39-d523-4bc1-8a63-5e4e6567d746">
+						<jr:columnHeader style="CabeceraTabla" height="24">
+							<staticText>
+								<reportElement style="TxtCabecera" x="0" y="0" width="100" height="24" uuid="e16df1d7-bb51-44b9-9409-1b37720a7f75"/>
+								<textElement textAlignment="Right"/>
+								<text><![CDATA[PRESUPUESTO]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="CeldaDato" height="22">
+							<textField pattern="#,##0.00 €" isBlankWhenNull="true">
+								<reportElement style="TxtDato" x="0" y="0" width="100" height="22" uuid="e8c94aa5-46e4-4b64-8984-9eeecf34ffb6"/>
+								<textElement textAlignment="Right"/>
+								<textFieldExpression><![CDATA[$F{presupuesto}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<staticText>
+				<reportElement style="TxtPie" positionType="Float" x="0" y="514" width="555" height="30" uuid="42447655-0e7f-4837-8dda-6843971d34f1"/>
+				<text><![CDATA[Este informe se ha generado automáticamente a partir de tu actividad en LazyTrip. Los datos reflejan el estado de tu cuenta en el momento de la descarga.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
