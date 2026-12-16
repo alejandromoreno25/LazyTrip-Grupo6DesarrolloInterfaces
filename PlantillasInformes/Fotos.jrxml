@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="recuerdos_viaje_detallado" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="25" uuid="59bb8b63-dbb3-4a5e-85b2-d19598c53fc8">
+	<style name="Base" isDefault="true" forecolor="#1B3A4F" vTextAlign="Middle" fontName="DejaVu Sans" fontSize="9"/>
+	<style name="TxtLogoBox" style="Base" forecolor="#1B3A4F" hTextAlign="Center" fontSize="9" isBold="true"/>
+	<style name="TxtMarca" style="Base" fontSize="16" isBold="true"/>
+	<style name="TxtUsuario" style="Base" forecolor="#1B3A4F" hTextAlign="Right" fontSize="8"/>
+	<style name="TxtHeroEyebrow" style="Base" forecolor="#1FBFAE" fontSize="8" isBold="true"/>
+	<style name="TxtHeroTitulo" style="Base" forecolor="#FFFFFF" fontSize="26" isBold="true"/>
+	<style name="TxtHeroSub" style="Base" forecolor="#D5DEE3" fontSize="9"/>
+	<style name="TxtKpiNum" style="Base" forecolor="#1B3A4F" fontSize="18" isBold="true"/>
+	<style name="TxtKpiNumBlanco" style="Base" forecolor="#FFFFFF" fontSize="18" isBold="true"/>
+	<style name="TxtKpiLbl" style="Base" forecolor="#6B7F8C" fontSize="7" isBold="true"/>
+	<style name="TxtKpiLblBlanco" style="Base" forecolor="#7FE3D8" fontSize="7" isBold="true"/>
+	<style name="TxtKpiSub" style="Base" forecolor="#6B7F8C" fontSize="8"/>
+	<style name="TxtGrupoDia" style="Base" forecolor="#1B3A4F" fontSize="11" isBold="true"/>
+	<style name="TxtGrupoContador" style="Base" forecolor="#1FBFAE" hTextAlign="Right" fontSize="8" isBold="true"/>
+	<style name="TxtFotoTitulo" style="Base" forecolor="#1B3A4F" fontSize="10" isBold="true"/>
+	<style name="TxtFotoDesc" style="Base" forecolor="#3C5465" fontSize="8"/>
+	<style name="TxtFotoMeta" style="Base" forecolor="#6B7F8C" fontSize="8"/>
+	<style name="TxtBadgeTech" style="Base" forecolor="#1B3A4F" fontSize="7" isBold="true"/>
+	<style name="TxtPie" style="Base" forecolor="#6B7F8C" fontSize="8"/>
+	<parameter name="NOMBRE_USUARIO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["María"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DESTINO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Lisboa"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_IDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-06-12"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_VUELTA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-06-16"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DURACION_DIAS" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[5]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CATEGORIA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Cultura y turismo"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TOTAL_FOTOS" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[4]]></defaultValueExpression>
+	</parameter>
+	<parameter name="TOTAL_UBICACIONES" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[3]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PESO_TOTAL_MB" class="java.lang.Double">
+		<defaultValueExpression><![CDATA[14.8]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DIA_DESTACADO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Día 1 (2 fotos)"]]></defaultValueExpression>
+	</parameter>
+	<field name="dia" class="java.lang.String"/>
+	<field name="fecha" class="java.lang.String"/>
+	<field name="hora" class="java.lang.String"/>
+	<field name="titulo" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="ubicacion" class="java.lang.String"/>
+	<field name="coordenadas" class="java.lang.String"/>
+	<field name="resolucion" class="java.lang.String"/>
+	<field name="formato" class="java.lang.String"/>
+	<field name="tamano_mb" class="java.lang.Double"/>
+	<field name="dispositivo" class="java.lang.String"/>
+	<field name="url_imagen" class="java.lang.String"/>
+	<group name="GrupoJornada">
+		<groupExpression><![CDATA[$F{dia}]]></groupExpression>
+		<groupHeader>
+			<band height="34">
+				<printWhenExpression><![CDATA[new Boolean($F{dia} != null)]]></printWhenExpression>
+				<rectangle>
+					<reportElement x="0" y="6" width="555" height="24" forecolor="#EEF2F4" backcolor="#EEF2F4" uuid="d2c4054d-26ab-49db-b71e-0dbe3c4d4e76"/>
+				</rectangle>
+				<rectangle>
+					<reportElement x="0" y="6" width="4" height="24" forecolor="#1FBFAE" backcolor="#1FBFAE" uuid="f3327c0e-be92-474f-a81a-0f09c6a71c03"/>
+				</rectangle>
+				<textField>
+					<reportElement style="TxtGrupoDia" x="14" y="6" width="380" height="24" uuid="4c7bd24f-fd0d-4109-91fc-2770d98a1333"/>
+					<textFieldExpression><![CDATA[$F{dia} + ($F{fecha} != null ? "  ·  " + $F{fecha} : "")]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Group" evaluationGroup="GrupoJornada">
+					<reportElement style="TxtGrupoContador" x="395" y="6" width="148" height="24" uuid="f8c68eab-119a-4e47-a23c-68ac33c9b991"/>
+					<textFieldExpression><![CDATA["Cantidad en jornada: " + $V{GrupoJornada_COUNT} + ($V{GrupoJornada_COUNT}.intValue() == 1 ? " foto" : " fotos")]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<title>
+		<band height="232">
+			<rectangle>
+				<reportElement x="0" y="2" width="22" height="22" forecolor="#DDF1EF" backcolor="#DDF1EF" uuid="3b8aba9b-00f4-4751-a0b7-80f1515fa395"/>
+			</rectangle>
+			<staticText>
+				<reportElement style="TxtLogoBox" x="0" y="2" width="22" height="22" uuid="e27c41a5-5e0c-40d3-a1a6-f0fab01d872d"/>
+				<text><![CDATA[LT]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="TxtMarca" x="28" y="0" width="180" height="26" uuid="ddd71ce4-56dc-4acf-b00d-9e8c6e0e6e1d"/>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA["<font color='#1B3A4F'>Lazy</font><font color='#1FBFAE'>Trip</font>"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtUsuario" x="355" y="4" width="200" height="18" uuid="4236c11f-8830-4e06-8795-bbf0db70d655"/>
+				<textFieldExpression><![CDATA["Viajero: " + $P{NOMBRE_USUARIO} + "  ·  " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="36" width="555" height="92" forecolor="#133340" backcolor="#133340" uuid="daaad428-7197-43de-8f3b-64d830f6885a"/>
+			</rectangle>
+			<staticText>
+				<reportElement style="TxtHeroEyebrow" x="22" y="48" width="510" height="14" uuid="9f0e0899-6697-4d87-a14a-ab941dc66993"/>
+				<text><![CDATA[INFORME FOTOGRÁFICO Y RECUERDOS]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="TxtHeroTitulo" x="22" y="63" width="510" height="34" uuid="69f41b27-0683-4486-92cc-6d21d9db1b25"/>
+				<textFieldExpression><![CDATA["Recuerdos de " + $P{DESTINO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtHeroSub" x="22" y="99" width="510" height="16" uuid="63651286-9130-4944-b212-e113fce6bb46"/>
+				<textFieldExpression><![CDATA[$P{FECHA_IDA} + "  →  " + $P{FECHA_VUELTA} + "  ·  " + $P{DURACION_DIAS} + " días  ·  " + $P{CATEGORIA}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="142" width="131" height="72" forecolor="#245670" backcolor="#245670" uuid="6e033ed8-47e9-4be6-8220-a54b8424c7e6"/>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNumBlanco" x="12" y="150" width="107" height="24" uuid="54aa2dc8-889c-4121-9d88-956114f21a44"/>
+				<textFieldExpression><![CDATA[$P{TOTAL_FOTOS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLblBlanco" x="12" y="176" width="107" height="12" uuid="2f74f1da-d196-4493-988c-d19969d41a97"/>
+				<text><![CDATA[TOTAL FOTOS]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="TxtKpiLblBlanco" x="12" y="190" width="107" height="14" uuid="60ef2476-39de-4f12-b12f-189570ab59ed"/>
+				<textFieldExpression><![CDATA["En " + $P{DURACION_DIAS} + " jornadas"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="141" y="142" width="131" height="72" forecolor="#DDF1EF" backcolor="#DDF1EF" uuid="8d05e246-234c-46e9-a63f-fe8ac15ad550"/>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNum" x="153" y="150" width="107" height="24" uuid="a5f748fa-b72b-42b1-b422-2c435b525bed"/>
+				<textFieldExpression><![CDATA[$P{TOTAL_UBICACIONES}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLbl" x="153" y="176" width="107" height="12" uuid="633ab2eb-3b51-40a4-9a02-5eae2b1a0700"/>
+				<text><![CDATA[UBICACIONES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtKpiSub" x="153" y="190" width="107" height="14" uuid="5094cd42-f7e6-4320-bc8a-c9bf9d194f2b"/>
+				<text><![CDATA[Puntos geolocalizados]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="282" y="142" width="132" height="72" forecolor="#D5DEE3" backcolor="#FFFFFF" uuid="00dfe160-5716-4427-8655-bf1c1b8a0710"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNum" x="294" y="150" width="108" height="24" uuid="532c581c-84e3-48e4-ab57-4aeae2d30863"/>
+				<textElement>
+					<font size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DIA_DESTACADO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLbl" x="294" y="176" width="108" height="12" uuid="0e98b04d-9f12-4488-861a-58c6959f4d8b"/>
+				<text><![CDATA[JORNADA ACTIVA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtKpiSub" x="294" y="190" width="108" height="14" uuid="94218a6f-365c-4fd7-ad0c-a53e5ac0553e"/>
+				<text><![CDATA[Mayor registro]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="424" y="142" width="131" height="72" forecolor="#D5DEE3" backcolor="#FFFFFF" uuid="0271a412-4b4e-4b5f-8b17-b789d1b30ead"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement style="TxtKpiNum" x="436" y="150" width="107" height="24" uuid="9ce6a437-c9dd-41f3-a605-6b81282baa6c"/>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat("#,##0.0").format($P{PESO_TOTAL_MB}) + " MB"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="TxtKpiLbl" x="436" y="176" width="107" height="12" uuid="06d1036e-5d47-4fd0-89e2-6a52bbe59223"/>
+				<text><![CDATA[TAMAÑO ÁLBUM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="TxtKpiSub" x="436" y="190" width="107" height="14" uuid="6136edfb-0abc-4fd2-bc2e-f000c95fbda6"/>
+				<text><![CDATA[Calidad original]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="114">
+			<printWhenExpression><![CDATA[new Boolean($F{titulo} != null)]]></printWhenExpression>
+			<rectangle>
+				<reportElement x="0" y="4" width="555" height="104" forecolor="#D5DEE3" backcolor="#FFFFFF" uuid="159af15b-256b-4bbe-8c33-48f0c5161f12"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="8" y="10" width="122" height="92" forecolor="#EEF2F4" backcolor="#EEF2F4" uuid="e0ccaf7e-cd96-4a23-9345-dc705a9d7d89"/>
+			</rectangle>
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="8" y="10" width="122" height="92" uuid="361c516b-9bc5-4033-99cf-05056c270c70"/>
+				<imageExpression><![CDATA[$F{url_imagen}]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="true">
+				<reportElement style="TxtFotoTitulo" x="142" y="10" width="402" height="18" uuid="d2d25555-5601-4722-adcf-3b6546813e0f"/>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="TxtFotoDesc" x="142" y="28" width="402" height="16" uuid="d95b44cf-bfe3-4a95-98c7-5952a0280e96"/>
+				<textFieldExpression><![CDATA[$F{descripcion} != null ? $F{descripcion} : "Sin descripción adicional"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="TxtFotoMeta" x="142" y="48" width="402" height="15" uuid="483ae6d6-3c87-4623-9ae4-938056ae91c0"/>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA["<b>Lugar de captura:</b> " + ($F{ubicacion} != null ? $F{ubicacion} : "No registrado") + ($F{coordenadas} != null ? "  (" + $F{coordenadas} + ")" : "")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="TxtFotoMeta" x="142" y="63" width="402" height="15" uuid="a8518c1a-6a17-4bac-aeb4-d8111f2059ae"/>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA["<b>Fecha y hora:</b> " + ($F{fecha} != null ? $F{fecha} : "-") + ($F{hora} != null ? " a las " + $F{hora} : "")]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="142" y="82" width="402" height="20" forecolor="#F4F7F8" backcolor="#F4F7F8" uuid="bf515cf9-db5c-467f-afc5-4a7b7d2f8ff7"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement style="TxtBadgeTech" x="148" y="82" width="390" height="20" uuid="ce92ef35-5522-4201-9d54-0651b5ebe547"/>
+				<textFieldExpression><![CDATA["Características:  " + ($F{formato} != null ? $F{formato} : "JPG") + "  ·  " + ($F{resolucion} != null ? $F{resolucion} : "4032 x 3024 px") + "  ·  " + ($F{tamano_mb} != null ? new java.text.DecimalFormat("#,##0.0").format($F{tamano_mb}) + " MB" : "3.2 MB") + ($F{dispositivo} != null ? "  ·  " + $F{dispositivo} : "")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="937cf7f5-4ac8-4072-89fc-7fa89dee470c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement style="TxtPie" x="0" y="4" width="400" height="16" uuid="76a6278d-1b17-43ec-96ab-5b63a63860cf"/>
+				<textFieldExpression><![CDATA["LazyTrip  ·  Informe fotográfico de " + $P{DESTINO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TxtPie" x="435" y="4" width="100" height="16" uuid="c2922abc-c7e6-4083-a566-ccd550936c18"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="TxtPie" x="535" y="4" width="20" height="16" uuid="f42c1d10-2e3b-4658-b95b-a750fa295a03"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="60">
+			<printWhenExpression><![CDATA[new Boolean($P{TOTAL_FOTOS}.intValue() == 0)]]></printWhenExpression>
+			<rectangle>
+				<reportElement x="0" y="8" width="555" height="44" forecolor="#D5DEE3" backcolor="#F8FAFA" uuid="cd004684-450d-4ca4-84b9-9a3d7184d067"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#D5DEE3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement style="TxtPie" x="14" y="14" width="527" height="32" uuid="70874eb5-dd82-4312-b521-0eb1ac975306"/>
+				<text><![CDATA[Este viaje aún no tiene fotografías registradas. Cuando subas recuerdos a cada jornada desde LazyTrip, aparecerán organizados aquí por día junto con sus ubicaciones y características.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
