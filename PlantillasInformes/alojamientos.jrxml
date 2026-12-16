@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="alojamientos" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="59b02197-19e6-432e-98ee-e79b4b7bcd36">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="alojamientos CSV"/>
+	<parameter name="DESTINO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Lisboa"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_LLEGADA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["12/06/2026"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_SALIDA" class="java.lang.String">
+		<defaultValueExpression><![CDATA["16/06/2026"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="NUM_NOCHES" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[4]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="tipo" class="java.lang.String"/>
+	<field name="zona" class="java.lang.String"/>
+	<field name="puntuacion" class="java.lang.String"/>
+	<field name="precio_noche" class="java.lang.Double"/>
+	<sortField name="precio_noche"/>
+	<variable name="NUM_ALOJAMIENTOS" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{nombre}]]></variableExpression>
+	</variable>
+	<variable name="PRECIO_MEDIO" class="java.lang.Double" calculation="Average">
+		<variableExpression><![CDATA[$F{precio_noche}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="62" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" forecolor="#2E2BB5" uuid="21265150-57a4-4278-b208-aaba092fc817"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Alojamientos en " + $P{DESTINO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="555" height="18" forecolor="#2B5F7E" uuid="50a9cfe4-f36a-45a5-9a29-d28adb37a6e5"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Del " + $P{FECHA_LLEGADA} + " al " + $P{FECHA_SALIDA} + "  ·  " + $P{NUM_NOCHES} + " noches"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="160" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="320203bb-acb8-44de-9d05-757a78317378"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Alojamiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="160" y="0" width="100" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="93e2df33-1f7e-49f1-b4c5-5453e8b49a4a"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="260" y="0" width="105" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="04336806-fc46-489e-b3a9-04da66425ece"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Zona]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="365" y="0" width="50" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="6c20d5d0-d02f-4708-9a55-42bb75ea5622"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="415" y="0" width="65" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="cb105a3e-e4ee-4706-8e14-685a9da15719"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Noche]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="480" y="0" width="75" height="22" forecolor="#FFFFFF" backcolor="#2E2BB5" uuid="60b5c7ed-73f1-4c55-ad4c-c05f46c9c16a"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="160" height="20" uuid="2c9add27-e8b3-43fe-a808-83f9136a370f"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="160" y="0" width="100" height="20" uuid="06d6d8c2-36dd-4b60-b7cb-e8ff1088298a"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="0" width="105" height="20" uuid="d01d370c-36e7-481e-a791-28e25de3f6cf"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{zona}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="365" y="0" width="50" height="20" uuid="b1f4c7ba-6ff1-45c6-a6d3-7cfc398097d3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{puntuacion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 €">
+				<reportElement x="415" y="0" width="65" height="20" uuid="9c9a0f8b-a5d3-432a-abd1-a5903ed4ba54"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{precio_noche}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00 €">
+				<reportElement x="480" y="0" width="75" height="20" uuid="63e06994-7181-4d98-8944-5c02a806dbb0"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{precio_noche} * $P{NUM_NOCHES}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="4" width="100" height="18" forecolor="#2B5F7E" uuid="4f768565-3729-486c-9d3a-662c676a1f7a"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="10" width="555" height="24" backcolor="#E6F4F5" uuid="bd1dc5b6-c939-4a28-a287-c877d1cef346"/>
+				<box leftPadding="8"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Alojamientos encontrados: " + $V{NUM_ALOJAMIENTOS} + "   ·   Precio medio por noche: " + new java.text.DecimalFormat("#,##0.00").format($V{PRECIO_MEDIO}) + " €"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
