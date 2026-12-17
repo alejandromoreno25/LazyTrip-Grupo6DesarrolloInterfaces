@@ -173,7 +173,10 @@ Para diseñarlo bien lo hemos dividido en tres partes: el **modelo entidad-relac
 
 En el ERD definimos cómo es **LazyTrip** usando cinco entidades —en singular y sin claves foráneas— unidas por cuatro relaciones que cubren todo lo que necesita un viaje:
 
-(imagen)
+
+![Modelo Entidad-Relación de LazyTrip](assets/Modelo%20Entidad-Relación%20de%20LazyTrip.png)
+
+
 
 * **`USUARIO` — `REALIZA` `(1:N)` — `VIAJE`:** un usuario registrado puede no tener ningún viaje o tener varios `(0,N)`, y cada viaje guardado es de un único usuario `(1,1)`.
 * **`VIAJE` — `ELIGE` `(1:1)` — `ALOJAMIENTO`:** un viaje puede tener un único hotel elegido o ninguno todavía `(0,1)`, y cada alojamiento pertenece a un solo viaje `(1,1)`. Lo hemos separado en otra tabla para no dejar un montón de campos vacíos (`NULL`) en `VIAJE` mientras no se elija hotel.
