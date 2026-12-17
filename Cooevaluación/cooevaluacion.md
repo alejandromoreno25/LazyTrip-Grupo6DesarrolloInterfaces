@@ -32,6 +32,6 @@
 | :--- | :---: |
 | Alejandro Moreno Luna ||
 | Antonio Muñoz Herrera | 100% |
-| Joaquin Torrubia Oria ||
+| Joaquin Torrubia Oria | 90% |
 | Víctor Pérez Martínez | 75% |
 | Lucas Moreno | 95% |
