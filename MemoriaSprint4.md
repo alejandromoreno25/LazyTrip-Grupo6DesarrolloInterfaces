@@ -1,4 +1,4 @@
-# SPRINT NÚMERO CUATRO – PROYECTO INTERMODULAR (LazyTrip)
+# SPRINT NÚMERO CUATRO – DESARROLLO INTERFACES
 **Ciclo Formativo:** Desarrollo de Aplicaciones Multiplataforma (DAM) | **Módulo:** Desarrollo de Interfaces (0488)  
 **Marco Normativo:** Real Decreto 405/2023, de 29 de mayo | **Resultado de Aprendizaje:** RA5 (Crea informes evaluando y utilizando herramientas gráficas)  
 **Periodo de Ejecución:** 03/12/2026 – 18/12/2026 (Sprint Review: 18/12/2026) | **Temática:** Reporting, Analítica Visual, Generación de Informes y Migración a Maven  
@@ -352,6 +352,53 @@ Respecto a los usuarios, el **invitado** funciona solo en memoria mientras tiene
 
 ---
 ## 6. Pruebas, Errores Frecuentes Resueltos y Conclusiones
+
+En esta fase hemos puesto a prueba todo lo que tenemos montado de **LazyTrip** hasta el momento para comprobar que las pantallas, los cálculos, las validaciones y la generación del informe en PDF funcionan bien. Como todavía no tenemos la base de datos (BBDD) creada ni conectada y tampoco las APIs reales metidas, no podemos hacer pruebas de guardado permanente entre sesiones. Por eso, todo se ha probado metiendo nosotros los datos a mano directamente en la aplicación.
+
+---
+
+### 6.1. Pruebas Realizadas con Datos Manuales
+
+Para comprobar que el flujo completo aguanta bien, hemos ido simulando distintos escenarios de uso como si fuéramos usuarios normales (tanto en modo invitado como probando los formularios con datos válidos y erróneos):
+
+* **Datos de entrada inventados por nosotros:** nombres de ciudad (`destino_nombre`), fechas y horas de llegada y salida, número de viajeros, presupuesto por persona, estilos de viaje, hoteles ficticios con su `nombreHotel`, `precioTotal` y `url_booking`, y varias actividades de prueba con distintos precios (`costeMedio`) y orden.
+* **Comprobación visual y funcional:** que al pasar de una pantalla a otra no se pierdan los datos durante la sesión, que el itinerario se ordene bien por días y que el PDF salga limpio y listo para leer.
+
+#### Resumen de casos de prueba
+
+| ID | Qué hemos probado | Datos metidos / Situación | Resultado esperado | Estado |
+| :--- | :--- | :--- | :--- | :---: |
+| `P01` | Acceso y modo invitado | Entrar sin registrarse y crear un viaje completo | Deja usar la app en memoria y bajar el PDF sin guardar nada | ✅ Correcto |
+| `P02` | Creación de viaje válido | Destino, fechas correctas, 2 viajeros, presupuesto > 0 y estilo de viaje | Crea el viaje y reparte los días desde llegada hasta salida | ✅ Correcto |
+| `P03` | Fechas y horas incorrectas | `fecha_salida` anterior a `fecha_llegada` o mismo día con hora de salida menor | No deja avanzar y saca aviso para corregirlo | ✅ Correcto |
+| `P04` | Campos vacíos y números raros | Solo espacios en `destino_nombre`, `num_viajeros` = 0 o presupuesto negativo | Bloquea el formulario y pide datos válidos | ✅ Correcto |
+| `P05` | Gestión de días y actividades | Añadir 4 actividades en un día, borrar la 2 y cambiar el orden | Se renumera `numRutaItinerario` (`1, 2, 3`) sin huecos | ✅ Correcto |
+| `P06` | Hotel y cálculo de presupuesto | Dejar el viaje sin hotel, luego elegir uno y cambiarlo por otro | Suma `precioTotal` + `costeMedio` bien y avisa si se pasa del presupuesto | ✅ Correcto |
+| `P07` | Generación del informe en PDF | Exportar un viaje de varios días con nombres largos, tildes, `€` y enlace | Se genera el PDF ordenado, legible y con todo el contenido en su sitio | ✅ Correcto |
+
+*Nota:* en cuanto conectemos MySQL/MariaDB y las APIs de Google Maps, Google Places y Booking.com, volveremos a pasar estas mismas pruebas añadiendo comprobaciones de guardado real, inicio de sesión con `contrasenia` cifrada y borrado en cascada (`ON DELETE CASCADE`).
+
+---
+
+### 6.2. Errores Encontrados y Cómo los Hemos Resuelto
+
+Al ir probando con nuestros propios datos salieron varios fallos típicos que hemos ido arreglando sobre la marcha:
+
+1. **El informe en PDF no se veía bien (texto cortado y columnas descolocadas)**
+   * **Qué pasaba:** al exportar el PDF con nombres largos en `nombreHotel` o `nombreLugar`, el texto se salía de la celda o empujaba el resto de columnas; el enlace de `url_booking` se salía del margen; los saltos de página cortaban un día por la mitad; y en algunas pruebas las tildes, las eñes o el símbolo `€` salían como caracteres raros.
+   * **Cómo lo arreglamos:** fijamos los anchos de columna y activamos el salto de línea automático dentro de cada celda, pusimos un texto corto clicable para el enlace en vez de soltar la URL entera, añadimos control de salto de página por día y forzamos la codificación **UTF-8** con una fuente compatible. Ahora el informe sale limpio y bien cuadrado.
+
+2. **Dejaba crear viajes con fechas u horas sin sentido**
+   * **Qué pasaba:** si metíamos a mano una `fecha_salida` anterior a la `fecha_llegada` (o un viaje de un solo día con la `hora_salida` antes que la `hora_llegada`), la app tiraba hacia delante igualmente.
+   * **Cómo lo arreglamos:** añadimos una comprobación previa antes de guardar los datos del formulario para asegurar que `fecha_salida >= fecha_llegada` y, si coinciden en el mismo día, que `hora_salida > hora_llegada`, mostrando un mensaje claro al usuario.
+
+---
+
+### 6.3. Conclusiones
+
+A pesar de no tener todavía la base de datos conectada, las pruebas manuales nos han servido para dejar la aplicación bien afinada: **todo funciona perfecto**. La navegación entre pantallas es fluida, las validaciones frenan los datos mal metidos, el orden de las actividades y el cálculo estimado del presupuesto cuadran bien, y el error del informe en PDF (que era lo que peor quedaba visualmente) está completamente resuelto y ahora se exporta claro y ordenado.
+
+Además, haber cerrado antes el **ERD**, el **Modelo Relacional** y el **dominio de valores** nos ahorra muchos dolores de cabeza para la siguiente fase. Con la estructura de tablas, claves y reglas ya clara, el próximo paso consiste simplemente en levantar la BBDD en MySQL/MariaDB y enchufar las APIs de Google Maps, Google Places y Booking.com para cambiar los datos que ahora metemos a mano por datos reales, sin tener que rehacer la lógica de la app.
 
 ---
 ### Informes
