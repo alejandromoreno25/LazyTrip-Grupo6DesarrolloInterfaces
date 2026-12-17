@@ -162,39 +162,195 @@ botonDescargaInforme1.setGeneradorPdf(() -> {
 ---
 
 ## 5. Evolución de la Persistencia e Integración de Datos Reales
-* **Persistencia de sesión (HU-4.2):** Se ha definido e implementado el criterio de persistencia de sesión activa en la pantalla de Login para mantener autenticado al usuario al reabrir la aplicación.
-* **Configuración económica y Cloud Firestore (HU-4.4 / HU-06):** La validación del presupuesto máximo (> 0,00 €) y el estilo de viaje en el Paso 2 guardan los valores en borrador o en **Cloud Firestore (`viajes`)**, preparando la estructura de datos real que alimentará los filtros e informes de alojamientos, itinerario y resumen.
+
+En la primera parte de **LazyTrip** hicimos la interfaz en Java Swing con datos de prueba para comprobar las pantallas y cómo funcionaba el flujo de la aplicación. Ahora toca dar el paso a **guardar los datos de verdad en una base de datos SQL** y conectar **APIs reales** (Google Maps, Google Places y Booking.com), para que los viajes no se pierdan al cerrar la app y los destinos, hoteles y sitios que aparecen sean reales.
+
+Para diseñarlo bien lo hemos dividido en tres partes: el **modelo entidad-relación (ERD)**, el **modelo relacional (MR)** con las claves y reglas que hay que cumplir, y la **tabla de dominio de valores**. También hemos dejado claro qué se guarda en la base de datos (usuarios registrados y admins), qué no se guarda (los invitados solo trabajan en memoria mientras tienen la app abierta), qué datos vienen de fuera por API y cuáles calcula nuestra propia app.
 
 ---
 
+### 5.1. Modelo Entidad-Relación (ERD)
+
+En el ERD definimos cómo es **LazyTrip** usando cinco entidades —en singular y sin claves foráneas— unidas por cuatro relaciones que cubren todo lo que necesita un viaje:
+
+(imagen)
+
+* **`USUARIO` — `REALIZA` `(1:N)` — `VIAJE`:** un usuario registrado puede no tener ningún viaje o tener varios `(0,N)`, y cada viaje guardado es de un único usuario `(1,1)`.
+* **`VIAJE` — `ELIGE` `(1:1)` — `ALOJAMIENTO`:** un viaje puede tener un único hotel elegido o ninguno todavía `(0,1)`, y cada alojamiento pertenece a un solo viaje `(1,1)`. Lo hemos separado en otra tabla para no dejar un montón de campos vacíos (`NULL`) en `VIAJE` mientras no se elija hotel.
+* **`VIAJE` — `SE DIVIDE EN` `(1:N)` — `DIA_VIAJE`:** cada viaje se parte en uno o varios días `(1,N)` desde que llegas hasta que te vas, y cada día es de un único viaje `(1,1)`.
+* **`DIA_VIAJE` — `INCLUYE` `(1:N)` — `ACTIVIDAD`:** un día puede tener cero o varias actividades `(0,N)`, y cada actividad va asociada a un único día `(1,1)`.
+
+En el diagrama se han marcado con etiquetas los datos que salen de APIs externas: de **Google Maps API** (`destino_latitud`, `destino_longiitud`, `latitud`, `longitud`), de **Google Places API** (`googlePlace_id`) y de **Booking.com API** (`bookingHotel_id`). En cambio, `numRutaItinerario` no sale de Google Maps, sino de la posición en la que la persona va metiendo o moviendo cada actividad en ese día (`1, 2, 3...`); después nuestra app se lo manda a Maps para que pinte el número dentro de cada pin.
+
+---
+
+### 5.2. Modelo Relacional (MR)
+
+Al pasar del ERD al **Modelo Relacional (MR)** ponemos los nombres de las tablas en plural, añadimos las claves foráneas (`FK`) con borrado y actualización en cascada, marcamos los campos obligatorios (`NOT NULL`) y únicos (`UNIQUE`), y dejamos escritas todas las reglas que tiene que cumplir la base de datos y la aplicación:
+
+```sql
+-- =====================================================================
+-- MODELO RELACIONAL (MR) — LAZYTRIP
+-- =====================================================================
+
+USUARIOS (id_usuario, nombre_usuario, email, contrasenia, rol)
+PK(id_usuario)
+id_usuario      NOT NULL
+nombre_usuario  NOT NULL
+email           NOT NULL UNIQUE
+contrasenia     NOT NULL
+rol             NOT NULL
+
+-- Garantizar que los usuarios invitados no se almacenen en la base de datos --
+-- Garantizar que contrasenia se almacene siempre cifrada mediante hash seguro y nunca en texto plano --
+-- Garantizar que exista al menos un usuario con rol 'ADMIN' en el sistema (no permitir eliminar ni degradar al último administrador) --
+-- Garantizar que un usuario con rol 'REGISTRADO' no pueda cambiar su propio rol a 'ADMIN' ni consultar, modificar o eliminar viajes de otros usuarios --
+-- Garantizar que un usuario pueda tener de 0 a N viajes asociados en VIAJES --
+-- Garantizar que al eliminar o actualizar un usuario en USUARIOS se eliminen o actualicen en cascada todos sus viajes asociados --
+
+
+VIAJES (id_viaje, id_usuario, destino_nombre, destino_latitud, destino_longiitud, fecha_llegada, hora_llegada, fecha_salida, hora_salida, num_viajeros, presupuesto_persona, estilo_viaje)
+PK(id_viaje)
+FK(id_usuario)/USUARIOS NOT NULL
+id_viaje             NOT NULL
+id_usuario           NOT NULL
+destino_nombre       NOT NULL
+destino_latitud      NOT NULL
+destino_longiitud    NOT NULL
+fecha_llegada        NOT NULL
+hora_llegada         NOT NULL
+fecha_salida         NOT NULL
+hora_salida          NOT NULL
+num_viajeros         NOT NULL
+presupuesto_persona  NOT NULL
+estilo_viaje         NOT NULL
+
+-- Garantizar que todo viaje pertenezca a un único usuario existente en USUARIOS SI EL USUARIO NO ES INVITADO --
+-- Garantizar que no se pueda transferir un viaje existente a otro usuario distinto (no permitir modificar id_usuario una vez creado el viaje) --
+-- Garantizar que no se permitan cadenas vacías ni solo espacios en blanco en destino_nombre ni en estilo_viaje --
+-- Garantizar que destino_nombre, destino_latitud y destino_longiitud correspondan a la misma ciudad devuelta por la API de Google Maps --
+-- Garantizar que fecha_salida sea mayor o igual que fecha_llegada --
+-- Garantizar que si fecha_salida es igual a fecha_llegada, hora_salida sea estrictamente mayor que hora_llegada --
+-- Garantizar que al crear un viaje se generen automáticamente todos sus días en DIAS_VIAJE desde fecha_llegada hasta fecha_salida (ambas inclusive) --
+-- Garantizar que todo viaje tenga siempre al menos un día registrado en DIAS_VIAJE y como máximo un alojamiento en ALOJAMIENTOS --
+-- Garantizar que si se modifican fecha_llegada o fecha_salida de un viaje se ajusten los registros de DIAS_VIAJE para que no queden días ni actividades fuera del nuevo rango --
+-- Garantizar que si se cambia el destino de un viaje existente (destino_nombre, destino_latitud o destino_longiitud) se eliminen o revaliden su alojamiento en ALOJAMIENTOS y sus actividades en ACTIVIDADES_DIA para no mezclar datos de otra ciudad --
+-- Garantizar que si se modifican num_viajeros o las fechas de un viaje con alojamiento guardado se revalide su precio y disponibilidad mediante bookingHotel_id --
+-- Garantizar que el gasto total estimado del viaje (ALOJAMIENTOS.precioTotal más el costeMedio de las actividades de ACTIVIDADES_DIA multiplicado por num_viajeros) no sobrepase el presupuesto total (presupuesto_persona * num_viajeros), o se avise al usuario antes de guardar si lo supera --
+-- Garantizar que al eliminar o actualizar un viaje en VIAJES se eliminen o actualicen en cascada su alojamiento y sus días asociados --
+
+
+ALOJAMIENTOS (id_alojamiento, id_viaje, bookingHotel_id, nombreHotel, precioTotal, url_booking)
+PK(id_alojamiento)
+FK(id_viaje)/VIAJES NOT NULL
+UNIQUE(id_viaje)
+id_alojamiento   NOT NULL
+id_viaje         NOT NULL
+bookingHotel_id  NOT NULL
+nombreHotel      NOT NULL
+precioTotal      NOT NULL
+url_booking      NOT NULL
+
+-- Garantizar que todo alojamiento pertenezca a un viaje existente en VIAJES --
+-- Garantizar que solo exista un alojamiento como máximo por viaje (relación 1:1 mediante id_viaje UNIQUE) --
+-- Garantizar que no se pueda reasignar un alojamiento existente a otro viaje distinto (no permitir modificar id_viaje una vez creado) --
+-- Garantizar que si el usuario elige un nuevo hotel en un mismo viaje se actualice o elimine el registro anterior antes de insertar el nuevo --
+-- Garantizar que no se permitan cadenas vacías ni solo espacios en blanco en bookingHotel_id, nombreHotel ni url_booking --
+-- Garantizar que bookingHotel_id, nombreHotel y url_booking correspondan al mismo hotel real devuelto por la API de Booking.com --
+-- Garantizar que url_booking utilice el protocolo http:// o https:// y apunte a un enlace válido de Booking.com --
+-- Garantizar que precioTotal corresponda al importe total en euros para el rango de fechas y num_viajeros del viaje asociado --
+-- Garantizar que al eliminar o actualizar un viaje en VIAJES se elimine o actualice en cascada su alojamiento --
+
+
+DIAS_VIAJE (id_dia, id_viaje, numero_dia, fecha_concreta)
+PK(id_dia)
+FK(id_viaje)/VIAJES NOT NULL
+UNIQUE(id_viaje, numero_dia)
+UNIQUE(id_viaje, fecha_concreta)
+id_dia          NOT NULL
+id_viaje        NOT NULL
+numero_dia      NOT NULL
+fecha_concreta  NOT NULL
+
+-- Garantizar que todo día pertenezca a un viaje existente en VIAJES --
+-- Garantizar que no se pueda reasignar un día existente a otro viaje distinto (no permitir modificar id_viaje una vez creado) --
+-- Garantizar que no se repita numero_dia ni fecha_concreta dentro de un mismo viaje --
+-- Garantizar que fecha_concreta esté comprendida entre fecha_llegada y fecha_salida (ambas inclusive) del viaje correspondiente --
+-- Garantizar que los valores de numero_dia sean consecutivos desde 1 sin huecos y que la diferencia en días entre fecha_concreta y fecha_llegada sea exactamente numero_dia - 1 --
+-- Garantizar que no se pueda eliminar el último día restante de un viaje mientras el viaje exista --
+-- Garantizar que un día pueda incluir de 0 a N actividades asociadas en ACTIVIDADES_DIA --
+-- Garantizar que al eliminar o actualizar un día en DIAS_VIAJE se eliminen o actualicen en cascada sus actividades asociadas --
+
+
+ACTIVIDADES_DIA (id_actividad, id_dia, googlePlace_id, nombreLugar, costeMedio, latitud, longitud, numRutaItinerario)
+PK(id_actividad)
+FK(id_dia)/DIAS_VIAJE NOT NULL
+id_actividad       NOT NULL
+id_dia             NOT NULL
+googlePlace_id     NOT NULL
+nombreLugar        NOT NULL
+costeMedio         NOT NULL
+latitud            NOT NULL
+longitud           NOT NULL
+numRutaItinerario  NOT NULL
+
+-- Garantizar que toda actividad pertenezca a un día existente en DIAS_VIAJE --
+-- Garantizar que no se permitan cadenas vacías ni solo espacios en blanco en googlePlace_id ni en nombreLugar --
+-- Garantizar que googlePlace_id, nombreLugar, latitud y longitud correspondan al mismo lugar real devuelto por la API de Google Places --
+-- Garantizar que no se repita la misma actividad (googlePlace_id) dentro de un mismo día --
+-- Garantizar que latitud y longitud se encuentren dentro de la zona geográfica del destino del viaje asociado --
+-- Garantizar que costeMedio sea la media aritmética (mínimo + máximo) / 2 del rango de precios en euros, o 0.00 si la actividad es gratuita o no tiene coste especificado --
+-- Garantizar que no se repita numRutaItinerario dentro de un mismo día y que los valores sean consecutivos desde 1 (1, 2, 3...) sin huecos --
+-- Garantizar que al eliminar o reordenar actividades en un día se renumere automáticamente numRutaItinerario (usando un entero positivo temporal > 0 dentro de una transacción si existe UNIQUE(id_dia, numRutaItinerario)) --
+-- Garantizar que si se mueve una actividad a otro día (modificando id_dia) el nuevo día pertenezca al mismo viaje y se recalcule numRutaItinerario tanto en el día de origen como en el día de destino --
+```
+
+#### Cómo pasa del ERD al MR
+
+| Relación en el ERD | Tipo | Cómo pasa la clave al MR | Qué pasa si se borra o cambia |
+| :--- | :---: | :--- | :--- |
+| `USUARIO` → `REALIZA` → `VIAJE` | `1:N` | `id_usuario` pasa como `FK NOT NULL` a `VIAJES` | `ON DELETE CASCADE` / `ON UPDATE CASCADE` |
+| `VIAJE` → `ELIGE` → `ALOJAMIENTO` | `1:1` | `id_viaje` pasa como `FK NOT NULL UNIQUE` a `ALOJAMIENTOS` | `ON DELETE CASCADE` / `ON UPDATE CASCADE` |
+| `VIAJE` → `SE DIVIDE EN` → `DIA_VIAJE` | `1:N` | `id_viaje` pasa como `FK NOT NULL` a `DIAS_VIAJE` | `ON DELETE CASCADE` / `ON UPDATE CASCADE` |
+| `DIA_VIAJE` → `INCLUYE` → `ACTIVIDAD` | `1:N` | `id_dia` pasa como `FK NOT NULL` a `ACTIVIDADES_DIA` | `ON DELETE CASCADE` / `ON UPDATE CASCADE` |
+
+En total el modelo relacional tiene **5 tablas y 35 columnas** (los 31 campos propios del ERD más las 4 `FK` que salen de las relaciones).
+
+---
+
+### 5.3. Dominio de Valores
+
+#### DOMINIO DE VALORES ERD
+
+| USUARIO | VIAJE | ALOJAMIENTO | DIA_VIAJE | ACTIVIDAD |
+| :--- | :--- | :--- | :--- | :--- |
+| **id_usuario**: 9(10) Obligatorio {Único}<br><br>**nombre_usuario**: X(50) Obligatorio<br><br>**email**: X(100) Obligatorio<br>*"Formato email"* {Único}<br><br>**contrasenia**: X(255) Obligatorio<br>*"Formato hash"*<br><br>**rol**: X(20) Obligatorio<br>{REGISTRADO \|\| ADMIN} | **id_viaje**: 9(10) Obligatorio {Único}<br><br>**destino_nombre**: X(100) Obligatorio<br><br>**destino_latitud**: 9(3,7) Obligatorio<br>*"Grados decimales con signo"* {-90..90}<br><br>**destino_longiitud**: 9(3,7) Obligatorio<br>*"Grados decimales con signo"* {-180..180}<br><br>**fecha_llegada**: Fecha Obligatorio<br><br>**hora_llegada**: Hora Obligatorio<br><br>**fecha_salida**: Fecha Obligatorio<br>{>= fecha_llegada}<br><br>**hora_salida**: Hora Obligatorio<br><br>**num_viajeros**: 9(10) Obligatorio {> 0}<br><br>**presupuesto_persona**: 9(8,2) Obligatorio<br>*"Formato decimal en euros"* {> 0}<br><br>**estilo_viaje**: X(50) Obligatorio | **id_alojamiento**: 9(10) Obligatorio {Único}<br><br>**bookingHotel_id**: X(100) Obligatorio<br><br>**nombreHotel**: X(150) Obligatorio<br><br>**precioTotal**: 9(8,2) Obligatorio<br>*"Formato decimal en euros"* {>= 0}<br><br>**url_booking**: X(500) Obligatorio<br>*"Formato URL"* | **id_dia**: 9(10) Obligatorio {Único}<br><br>**numero_dia**: 9(10) Obligatorio<br>{>= 1}<br><br>**fecha_concreta**: Fecha Obligatorio | **id_actividad**: 9(10) Obligatorio {Único}<br><br>**googlePlace_id**: X(255) Obligatorio<br><br>**nombreLugar**: X(150) Obligatorio<br><br>**costeMedio**: 9(8,2) Obligatorio<br>*"Formato decimal en euros"* {>= 0}<br><br>**latitud**: 9(3,7) Obligatorio<br>*"Grados decimales con signo"* {-90..90}<br><br>**longitud**: 9(3,7) Obligatorio<br>*"Grados decimales con signo"* {-180..180}<br><br>**numRutaItinerario**: 9(10) Obligatorio {>= 1} |
+
+**Qué significa cada símbolo:** `9(n)` es un número entero de hasta `n` dígitos; `9(e,d)` es un decimal con `e` enteros y `d` decimales; `X(n)` es texto de hasta `n` caracteres; `Obligatorio` significa que no puede ir vacío (`NOT NULL`); y entre `{...}` van los rangos o valores permitidos (`||` significa «o»).
+
+### 5.4. Integración de Datos Reales y Uso de las APIs
+
+En la base de datos no guardamos fotos ni descripciones largas porque ocupan espacio y pueden cambiar o quedarse antiguas. Guardamos solo los IDs de las APIs y unos pocos datos básicos para poder enseñar las pantallas, pintar el mapa y sacar el PDF rápido:
+
+* **Google Maps / Google Places API (`VIAJES` y `ACTIVIDADES_DIA`):**
+  * `destino_latitud` y `destino_longiitud` guardan el centro de la ciudad (`DECIMAL(10,7)`). Sirven para centrar el mapa aunque el viaje todavía no tenga actividades, no liarnos si dos ciudades se llaman igual (por ejemplo, Córdoba en España y Córdoba en Argentina) y no tener que pedir las coordenadas a Google cada vez que se abre el viaje.
+  * `googlePlace_id` identifica cada monumento, restaurante o mirador para poder volver a pedir su información real a Google cuando haga falta.
+  * `latitud`, `longitud` y `nombreLugar` sirven para colocar cada pin en su sitio exacto y tener el nombre a mano para la pantalla y el PDF sin hacer llamadas extra cada vez.
+* **Booking.com API (`ALOJAMIENTOS`):**
+  * `bookingHotel_id` evita confundir hoteles con nombres parecidos o de la misma cadena en la misma ciudad, y nos deja volver a mirar el precio y la disponibilidad si se cambian las fechas o el número de viajeros.
+  * `nombreHotel` y `precioTotal` se guardan para mostrarlos en la app y usarlos al calcular el gasto estimado en el PDF.
+  * `url_booking` es el enlace que manda directo a Booking.com, porque LazyTrip no hace reservas ni pagos propios. Se usa en los botones de la app y como enlace en el PDF.
+* **Lo que calcula nuestra propia app (Java):**
+  * `numero_dia` y `fecha_concreta` se generan solos al crear el viaje, recorriendo desde `fecha_llegada` hasta `fecha_salida`.
+  * `costeMedio` se saca haciendo la media `(mínimo + máximo) / 2` del rango de precios en euros, o poniendo `0.00` si el sitio es gratis o no indica precio.
+  * `numRutaItinerario` sale del orden en el que la persona añade o mueve las actividades ese día (`1, 2, 3...`), y después se le manda a Google Maps para saber qué número poner en cada chincheta.
+
+Respecto a los usuarios, el **invitado** funciona solo en memoria mientras tiene la app abierta: puede hacerse su itinerario y bajar el PDF, pero no se guarda nada en la base de datos. Los usuarios **registrados y admins** (`rol`: `'REGISTRADO'` o `'ADMIN'`) sí guardan sus viajes para volver a verlos, cambiarlos o mirar los precios más adelante.
+
+---
 ## 6. Pruebas, Errores Frecuentes Resueltos y Conclusiones
 
-### 6.1. Problemas encontrados y soluciones aplicadas
-1. **Conflicto de versiones JDK (`UnsupportedClassVersionError: 69.0 vs 65.0`):**
-   * *Causa:* La librería externa `LibreriaComponentesDAM` fue compilada con Java 25 mientras que `LazyTripAplicacion` ejecuta sobre Java 21 (release 17).
-   * *Solución:* Integración directa de `BotonDescargaInforme.java` en `src/main/java/main/componentes/` y limpieza de `pom.xml`.
-2. **Aviso de NetBeans en dependencias `<scope>system</scope>`:**
-   * *Causa:* Durante la migración de Ant a Maven (Parte 2), el IDE mostró una advertencia al referenciar `.jar` locales dentro de `lib/`.
-   * *Solución:* Se comprobó que no es un error de compilación y que el proyecto resuelve las clases y compila correctamente (`BUILD SUCCESS`).
-3. **Ausencia de clase `main` tras la migración a Maven:**
-   * *Causa:* Al copiar el código de Ant a `src/main/java`, el proyecto Maven carecía de un punto de entrada ejecutables configurado.
-   * *Solución:* Creación de la clase `main` principal para ejecutar la aplicación desde NetBeans (*Run*).
-
-### 6.2. Pruebas y Verificación Final
-* **Compilación (`Clean and Build`):** Verificada sobre JDK 21 (release 17) con resultado `BUILD SUCCESS`, sin errores de bytecode ni dependencias faltantes.
-* **Prueba funcional de `BotonDescargaInforme` en `VistaResumen`:** Al pulsar **Descargar PDF**, el selector `JFileChooser` propone `Resumen_Viaje_LazyTrip.pdf`, compila `/reportes/resumen.jrxml`, genera el archivo PDF en la ruta seleccionada por el usuario y muestra el mensaje de confirmación final.
-
-### 6.3. Checklist DoD del Sprint 4
-| Dimensión | Estado | Evidencia principal |
-| :--- | :--- | :--- |
-| **Diseño `.jrxml`** | Completado | Plantillas creadas en Jaspersoft Studio para cada pestaña de la app. |
-| **Datos y Lógica** | Completado | Parámetros (`$P{}`), variables (`$V{}`) y gráficos en HU-4.3.1, HU-4.8 y HU-4.9. |
-| **Portabilidad** | Completado | Carga mediante `getResourceAsStream()` en `src/main/resources/reportes/` sin rutas locales. |
-| **Integración UI** | Completado | Visor `JRViewer` y componente `BotonDescargaInforme` operativo con exportación PDF. |
-| **Casos Límite** | Completado | Controlado mediante `When No Data Type` y `JREmptyDataSource` en pruebas. |
-| **Git & Docs** | Completado | Issues cerrados en `Done` en `ProyectoDI/InterfacesGraficas` y memoria documentada. |
-
-
+---
 ### Informes
 
 #### Resumen y Fotos:
