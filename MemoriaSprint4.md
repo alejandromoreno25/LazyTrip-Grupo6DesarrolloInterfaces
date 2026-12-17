@@ -101,36 +101,9 @@ Justificar cómo se ha evitado el bloqueo del hilo principal de la interfaz grá
 
 ## 5. Evolución de la Persistencia e Integración de Datos Reales
 
-*(Nota: Completar según el avance realizado en este sprint respecto a la conexión con Firebase Firestore o la base de datos utilizada para alimentar la app y los informes).*
-
-### 5.1. Conexión con Base de Datos / Servicios
-- **Estado de la integración:** `[Describir qué datos dejan de ser mock/JSON para ser persistentes en Firebase Firestore o BD relacional]`.
-- **Adaptadores / Repositorios actualizados:** `[Listar repositorios implementados o modificados]`.
-
-### 5.2. Reglas de Seguridad y Persistencia Offline
-- `[Detallar ajustes en firestore.rules, manejo de sesiones reales o caché offline si aplica]`.
-
 ---
 
 ## 6. Pruebas, Errores Frecuentes Resueltos y Conclusiones
-
-### 6.1. Batería de Pruebas y Validación QA
-| Caso de Prueba / Fichero | Qué comprueba | Estado |
-| :--- | :--- | :--- |
-| `[Ej. Prueba carga plantilla]` | `[Verifica que getResourceAsStream encuentra el .jrxml sin NullPointerException]` | `[OK / Pendiente]` |
-| `[Ej. Prueba conjunto vacío]` | `[Verifica que se renderiza la banda No Data si no hay registros]` | `[OK / Pendiente]` |
-| `[Ej. Prueba concurrencia UI]` | `[Verifica que la ventana no se congela durante la exportación a PDF]` | `[OK / Pendiente]` |
-| `[Añadir más pruebas...]` | `[...]` | `[...]` |
-
-### 6.2. Dificultades Encontradas y Soluciones Aplicadas
-- **Incidencia 1:** *(Ej. Desalineación de versiones entre Jaspersoft Studio y la dependencia en el proyecto / fuentes en PDF).*
-  - **Solución:** `[Explicar cómo se resolvió]`.
-- **Incidencia 2:** `[Describir otra dificultad técnica del sprint]`.
-  - **Solución:** `[Explicar cómo se resolvió]`.
-
-### 6.3. Próximos Pasos
-- `[Tarea pendiente o mejora planificada para el siguiente sprint]`
-- `[Tarea pendiente o mejora planificada para el siguiente sprint]`
 
 ---
 
