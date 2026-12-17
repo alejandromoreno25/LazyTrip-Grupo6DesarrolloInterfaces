@@ -42,6 +42,13 @@ Cada informe y módulo técnico ha seguido cinco fases secuenciales obligatorias
 4. **Verificación y Pruebas:** Validación de compilación (`BUILD SUCCESS`), ausencia de errores de versión de bytecode, exportación PDF y manejo de conjuntos vacíos (`JREmptyDataSource` / `When No Data Type`).
 5. **Integración y Despliegue:** Revisión y cierre de tarjetas en GitHub Projects (`Done`) mediante Pull Requests hacia la rama principal.
 
+### 1.2. Roles de Usuario y Control de Acceso a Informes
+Para regular el uso de la aplicación y la emisión de documentación en **LazyTrip**, se definen dos perfiles de usuario con distintos niveles de privilegio respecto a la generación de informes:
+
+| Perfil de usuario | Descripción y alcance en la app | Acceso a informes |
+| :--- | :--- | :--- |
+| **Administrador (Admin)** | Perfil de gestión y soporte con todos los permisos del sistema. | Acceso completo para generar, visualizar en `JRViewer` y exportar todos los informes disponibles de la aplicación (Inicio, Nuevo Viaje, Alojamientos, Itinerario, Mis Viajes y Resumen). |
+| **Invitado (Usuario estándar)** | Perfil habitual de los usuarios que utilizan la aplicación en su flujo normal. | **Descarga directa:** Únicamente el **informe de Resumen de viaje** (`resumen.jrxml`), disponible de forma inmediata mediante el botón `BotonDescargaInforme` en `VistaResumen`. <br>**Bajo solicitud:** El resto de informes de la aplicación deberán solicitarse previamente al equipo de soporte / administrador para su entrega[cite: 3]. |
 ---
 
 ## 2. Arquitectura y Ciclo de Vida de la Generación de Informes
