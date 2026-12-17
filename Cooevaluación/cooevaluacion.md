@@ -26,3 +26,12 @@
 | Joaquin Torrubia Oria |95%|
 | Víctor Pérez Martínez | 70% |
 | Lucas Moreno | 80% |
+
+## SPRINT 4
+| Nombre del Integrante | Nota Final (%) |
+| :--- | :---: |
+| Alejandro Moreno Luna ||
+| Antonio Muñoz Herrera | 100% |
+| Joaquin Torrubia Oria ||
+| Víctor Pérez Martínez ||
+| Lucas Moreno ||
