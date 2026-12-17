@@ -48,7 +48,7 @@ Para regular el uso de la aplicación y la emisión de documentación en **LazyT
 | Perfil de usuario | Descripción y alcance en la app | Acceso a informes |
 | :--- | :--- | :--- |
 | **Administrador (Admin)** | Perfil de gestión y soporte con todos los permisos del sistema. | Acceso completo para generar, visualizar en `JRViewer` y exportar todos los informes disponibles de la aplicación (Inicio, Nuevo Viaje, Alojamientos, Itinerario, Mis Viajes y Resumen). |
-| **Invitado (Usuario estándar)** | Perfil habitual de los usuarios que utilizan la aplicación en su flujo normal. | **Descarga directa:** Únicamente el **informe de Resumen de viaje** (`resumen.jrxml`), disponible de forma inmediata mediante el botón `BotonDescargaInforme` en `VistaResumen`. <br>**Bajo solicitud:** El resto de informes de la aplicación deberán solicitarse previamente al equipo de soporte / administrador para su entrega[cite: 3]. |
+| **Invitado (Usuario estándar)** | Perfil habitual de los usuarios que utilizan la aplicación en su flujo normal. | **Descarga directa:** Únicamente el **informe de Resumen de viaje** (`resumen.jrxml`), disponible de forma inmediata mediante el botón `BotonDescargaInforme` en `VistaResumen`. <br>**Bajo solicitud:** El resto de informes de la aplicación deberán solicitarse previamente al equipo de soporte / administrador para su entrega. |
 ---
 
 ## 2. Arquitectura y Ciclo de Vida de la Generación de Informes
