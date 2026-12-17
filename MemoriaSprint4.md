@@ -187,6 +187,22 @@ botonDescargaInforme1.setGeneradorPdf(() -> {
 | **Casos Límite** | Completado | Controlado mediante `When No Data Type` y `JREmptyDataSource` en pruebas. |
 | **Git & Docs** | Completado | Issues cerrados en `Done` en `ProyectoDI/InterfacesGraficas` y memoria documentada. |
 
+
+### Informes
+
+#### Resumen y Fotos:
+<img width="586" height="734" alt="744760926-526c70c2-156c-4cda-b511-5dfa0e1131d1" src="https://github.com/user-attachments/assets/bd39a468-756c-4f64-8d07-6cac64f959ee" />
+<img width="1164" height="980" alt="745155983-cc5e1d6a-b5f3-4613-95ae-ff50855f61fc" src="https://github.com/user-attachments/assets/86cd03cc-37d7-4d79-9e12-733d70febe0d" />
+
+#### Inicio:
+<img width="1186" height="1046" alt="743363587-833355f3-f814-452c-a86e-77410f23ded1" src="https://github.com/user-attachments/assets/5fdb47eb-2a97-4f1a-8c36-8e06df47fb22" />
+<img width="1196" height="1164" alt="743364079-c7ad9797-23bc-496e-8b2f-c012470ba364" src="https://github.com/user-attachments/assets/b1d0e7f0-9864-457a-9f6b-d395227434e5" />
+
+#### Itinerario:
+
+#### Mis Viajes:
+
+#### Nuevo Viaje y Alojamientos:
 ---
 
 ## Referencias
