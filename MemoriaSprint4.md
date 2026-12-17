@@ -414,6 +414,7 @@ Además, haber cerrado antes el **ERD**, el **Modelo Relacional** y el **dominio
 #### Itinerario:
 
 #### Mis Viajes:
+<img width="1180" height="660" alt="image" src="https://github.com/user-attachments/assets/b5097290-688c-4177-9cce-98bbb6b03f7e" />
 
 #### Nuevo Viaje y Alojamientos:
 ---
