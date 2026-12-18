@@ -376,8 +376,6 @@ Para comprobar que el flujo completo aguanta bien, hemos ido simulando distintos
 | `P06` | Hotel y cálculo de presupuesto | Dejar el viaje sin hotel, luego elegir uno y cambiarlo por otro | Suma `precioTotal` + `costeMedio` bien y avisa si se pasa del presupuesto | ✅ Correcto |
 | `P07` | Generación del informe en PDF | Exportar un viaje de varios días con nombres largos, tildes, `€` y enlace | Se genera el PDF ordenado, legible y con todo el contenido en su sitio | ✅ Correcto |
 
-*Nota:* en cuanto conectemos MySQL/MariaDB y las APIs de Google Maps, Google Places y Booking.com, volveremos a pasar estas mismas pruebas añadiendo comprobaciones de guardado real, inicio de sesión con `contrasenia` cifrada y borrado en cascada (`ON DELETE CASCADE`).
-
 ---
 
 ### 6.2. Errores Encontrados y Cómo los Hemos Resuelto
